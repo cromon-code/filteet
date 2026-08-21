@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="100%" style="background-color: #0b0f19; font-family: 'Inter', 'Noto Sans JP', sans-serif;">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#60a5fa" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="620" fill="url(#bgGrad)" />
+
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="56" fill="#131c2e" />
+  <text x="24" y="35" font-size="18" font-weight="800" fill="#60a5fa">Filteet</text>
+  <text x="100" y="35" font-size="14" font-weight="700" fill="#e2e8f0">| 送信スタック ＆ クーリングオフ管理</text>
+  <text x="896" y="33" font-size="16" fill="#94a3b8">⚙️</text>
+
+  <!-- Section Title -->
+  <text x="24" y="90" font-size="14" font-weight="700" fill="#cbd5e1">進行中のスタック: <tspan fill="#60a5fa">2 件</tspan></text>
+
+  <!-- Stack Card 1 -->
+  <rect x="24" y="110" width="912" height="230" rx="12" fill="#131c2e" stroke="#1e293b" stroke-width="1.5" />
+  
+  <!-- Header info -->
+  <text x="44" y="140" font-size="13" font-weight="700" fill="#60a5fa">スタック #STK-8921</text>
+  <text x="180" y="140" font-size="12" fill="#94a3b8">投入日時: 2026/08/20 08:40</text>
+  <text x="420" y="140" font-size="12" fill="#94a3b8">ターゲット: 𝕏 (Twitter), Bluesky</text>
+
+  <!-- Post snippet -->
+  <rect x="44" y="154" width="872" height="36" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <text x="56" y="177" font-size="13" fill="#e2e8f0">「新プロジェクトの発表準備完了！関係者の皆様ありがとうございます」</text>
+
+  <!-- 5-min Progress Bar -->
+  <text x="44" y="215" font-size="12" font-weight="600" fill="#cbd5e1">⏱️ 5分クーリングオフタイマー:</text>
+  <rect x="220" y="204" width="480" height="14" rx="7" fill="#1e293b" />
+  <rect x="220" y="204" width="280" height="14" rx="7" fill="url(#progressGrad)" />
+  <text x="712" y="216" font-size="12" font-weight="700" fill="#60a5fa">残り 02分 15秒</text>
+
+  <!-- Badges row -->
+  <rect x="44" y="235" width="210" height="26" rx="13" fill="#064e3b" />
+  <text x="56" y="252" font-size="11" font-weight="700" fill="#34d399">🛡️ AIリスク: 12 点 (Low Risk)</text>
+
+  <rect x="268" y="235" width="230" height="26" rx="13" fill="#172554" stroke="#1d4ed8" stroke-width="1" />
+  <text x="280" y="252" font-size="11" font-weight="700" fill="#93c5fd">👥 監督者合議: 2/2名 (承認完了)</text>
+
+  <!-- Individual Platform Statuses -->
+  <text x="44" y="285" font-size="12" font-weight="600" fill="#cbd5e1">SNS個別ステータス:</text>
+  <text x="170" y="285" font-size="12" fill="#94a3b8">・ 𝕏 : <tspan fill="#f59e0b">⏳ 5分タイマー待機中</tspan></text>
+  <text x="360" y="285" font-size="12" fill="#94a3b8">・ Bluesky : <tspan fill="#f59e0b">⏳ 5分タイマー待機中</tspan></text>
+
+  <!-- Cancel Button -->
+  <rect x="640" y="292" width="276" height="34" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="1" />
+  <text x="668" y="314" font-size="12" font-weight="700" fill="#fca5a5">🛑 送信をキャンセルしてローカルへ戻す</text>
+
+  <!-- Stack Card 2 (Dynamic Timeout Resolution Case) -->
+  <rect x="24" y="360" width="912" height="230" rx="12" fill="#131c2e" stroke="#1d4ed8" stroke-width="1.5" />
+  
+  <text x="44" y="390" font-size="13" font-weight="700" fill="#93c5fd">スタック #STK-8925 (タイムアウト時 動的判定結果)</text>
+  <text x="320" y="390" font-size="12" fill="#94a3b8">投入日時: 2026/08/20 07:30</text>
+  <text x="540" y="390" font-size="12" fill="#94a3b8">ターゲット: 𝕏, Bluesky</text>
+
+  <!-- Post Snippet -->
+  <rect x="44" y="404" width="872" height="34" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <text x="56" y="426" font-size="13" fill="#e2e8f0">「新機能リリース完了！本日より順次アップロードを開始いたします」</text>
+
+  <!-- Dynamic Timeout Banner -->
+  <rect x="44" y="446" width="872" height="30" rx="6" fill="#172554" stroke="#2563eb" stroke-width="1" />
+  <text x="56" y="466" font-size="11" font-weight="700" fill="#bfdbfe">ℹ️ 制限時間満了: 未回答の監督者1名を除外(母数2➔1)して動的判定し、回答者1/1名(100%)により【合議可決】送信実行されました</text>
+
+  <text x="44" y="500" font-size="12" font-weight="700" fill="#cbd5e1">SNS個別送信ステータス:</text>
+  <text x="44" y="525" font-size="12" fill="#34d399">・ 𝕏 (Twitter) : ✅ 送信成功 (ID: 182390888)</text>
+  <text x="340" y="525" font-size="12" fill="#34d399">・ Bluesky : ✅ 送信成功 (uri: at://did:plc:...)</text>
+
+  <rect x="640" y="542" width="276" height="34" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1" />
+  <text x="710" y="563" font-size="12" fill="#94a3b8">送信完了 (自動物理削除済)</text>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" height="100%" style="background-color: #0b0f19; font-family: 'Inter', 'Noto Sans JP', sans-serif;">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="nodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f293d" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="mainNodeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa" />
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="520" fill="url(#bgGrad)" />
+
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="50" fill="#131c2e" />
+  <text x="24" y="32" font-size="16" font-weight="800" fill="#60a5fa">Filteet | 全画面遷移フロー図 (Screen Transition Map)</text>
+
+  <!-- Start Node: App Launch -->
+  <rect x="40" y="80" width="160" height="54" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#shadow)" />
+  <text x="120" y="104" font-size="12" font-weight="700" fill="#cbd5e1" text-anchor="middle">🚀 アプリ起動</text>
+  <text x="120" y="122" font-size="10" fill="#94a3b8" text-anchor="middle">PC / スマホ / タブレット</text>
+
+  <!-- Branch Arrow to PC vs Mobile -->
+  <path d="M 200 107 L 270 107" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node: Launch Branch Check -->
+  <rect x="280" y="80" width="150" height="54" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)" />
+  <text x="355" y="104" font-size="11" font-weight="700" fill="#93c5fd" text-anchor="middle">📱 OS生体認証 (任意)</text>
+  <text x="355" y="122" font-size="10" fill="#94a3b8" text-anchor="middle">モバイル/タブレットのみ</text>
+
+  <!-- Arrow to Main Screen -->
+  <path d="M 430 107 L 500 107" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- CENTRAL MAIN NODE: SCR-001 Main Timeline -->
+  <rect x="510" y="70" width="220" height="74" rx="10" fill="url(#mainNodeGrad)" stroke="#60a5fa" stroke-width="2" filter="url(#shadow)" />
+  <text x="620" y="98" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">SCR-001 メインタイムライン</text>
+  <text x="620" y="118" font-size="11" fill="#bfdbfe" text-anchor="middle">日記投稿・検索・5分共有ガード</text>
+  <text x="620" y="134" font-size="10" fill="#93c5fd" text-anchor="middle">（起動直後 メイン表示）</text>
+
+  <!-- Branches from SCR-001 -->
+  <!-- Line down to SCR-002 Stack Manager -->
+  <path d="M 620 144 L 620 220" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Line left-down to SCR-003 Analytics -->
+  <path d="M 540 144 L 350 220" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Line right-down to SCR-006 Settings -->
+  <path d="M 700 144 L 840 220" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- Node: SCR-003 Analytics -->
+  <rect x="250" y="230" width="190" height="70" rx="8" fill="url(#nodeGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)" />
+  <text x="345" y="258" font-size="13" font-weight="700" fill="#34d399" text-anchor="middle">SCR-003 感情分析</text>
+  <text x="345" y="278" font-size="10" fill="#94a3b8" text-anchor="middle">月間カレンダー・極性グラフ</text>
+
+  <!-- Node: SCR-002 Stack Manager -->
+  <rect x="520" y="230" width="200" height="70" rx="8" fill="url(#nodeGrad)" stroke="#f59e0b" stroke-width="1.5" filter="url(#shadow)" />
+  <text x="620" y="256" font-size="13" font-weight="700" fill="#fbbf24" text-anchor="middle">SCR-002 送信スタック</text>
+  <text x="620" y="274" font-size="10" fill="#94a3b8" text-anchor="middle">5分遅延・動的合議タイムアウト</text>
+  <text x="620" y="288" font-size="10" fill="#f87171" text-anchor="middle">手動キャンセル ➔ ローカル下書きへ退避</text>
+
+  <!-- Node: SCR-006 Settings -->
+  <rect x="740" y="230" width="190" height="70" rx="8" fill="url(#nodeGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)" />
+  <text x="835" y="258" font-size="13" font-weight="700" fill="#cbd5e1" text-anchor="middle">SCR-006 設定・権限</text>
+  <text x="835" y="278" font-size="10" fill="#94a3b8" text-anchor="middle">共有ガードON/OFF・合議ルール</text>
+
+  <!-- Reviewer & Business Section Divider -->
+  <line x1="40" y1="340" x2="920" y2="340" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="40" y="360" font-size="11" font-weight="700" fill="#64748b">👥 監督者 / 管理者 レビューフロー (Pro / Business Plan)</text>
+
+  <!-- Reviewer Push Notification Start -->
+  <rect x="40" y="385" width="170" height="54" rx="8" fill="#1e1b4b" stroke="#6366f1" stroke-width="1.5" filter="url(#shadow)" />
+  <text x="125" y="409" font-size="12" font-weight="700" fill="#a5b4fc" text-anchor="middle">🔔 承認依頼通知</text>
+  <text x="125" y="427" font-size="10" fill="#818cf8" text-anchor="middle">プッシュ / Webhook URL</text>
+
+  <path d="M 210 412 L 280 412" stroke="#818cf8" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node: SCR-004 Reviewer View -->
+  <rect x="290" y="380" width="220" height="64" rx="8" fill="url(#nodeGrad)" stroke="#6366f1" stroke-width="1.5" filter="url(#shadow)" />
+  <text x="400" y="408" font-size="13" font-weight="700" fill="#a5b4fc" text-anchor="middle">SCR-004 監督者レビュー画面</text>
+  <text x="400" y="428" font-size="10" fill="#94a3b8" text-anchor="middle">改ざん不可原文表示・ワンタップ判定</text>
+
+  <!-- Arrow between SCR-004 and SCR-005 -->
+  <path d="M 510 412 L 590 412" stroke="#818cf8" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node: SCR-005 Business Dashboard -->
+  <rect x="600" y="380" width="220" height="64" rx="8" fill="url(#nodeGrad)" stroke="#8b5cf6" stroke-width="1.5" filter="url(#shadow)" />
+  <text x="710" y="408" font-size="13" font-weight="700" fill="#c084fc" text-anchor="middle">SCR-005 監督者ダッシュボード</text>
+  <text x="710" y="428" font-size="10" fill="#94a3b8" text-anchor="middle">複数タレント一括承認 / タイムアウト警告</text>
+
+  <!-- Connect SCR-002 Stack Manager to Reviewer Flow -->
+  <path d="M 620 300 L 620 340 M 620 340 L 400 340 L 400 370" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)" />
+  <rect x="460" y="330" width="120" height="20" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <text x="520" y="344" font-size="9" fill="#fbbf24" text-anchor="middle">WS/REST 合議依頼</text>
+</svg>

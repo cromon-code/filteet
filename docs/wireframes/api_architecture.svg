@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="100%" height="100%" style="background-color: #0b0f19; font-family: 'Inter', 'Noto Sans JP', sans-serif;">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="480" fill="url(#bgGrad)" />
+
+  <!-- Top Header Bar -->
+  <rect x="0" y="0" width="960" height="50" fill="#131c2e" />
+  <text x="24" y="32" font-size="16" font-weight="800" fill="#60a5fa">Filteet | API ＆ 通信アーキテクチャ体系図 (IPC ＆ REST/WSS Dual Interface)</text>
+
+  <!-- ==================== LEFT: TAURI FRONTEND & IPC ==================== -->
+  <rect x="30" y="75" width="260" height="375" rx="12" fill="url(#cardGrad)" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)" />
+  <rect x="30" y="75" width="260" height="40" rx="12" fill="#1e293b" />
+  <text x="46" y="100" font-size="13" font-weight="800" fill="#60a5fa">💻 クライアント (React UI)</text>
+
+  <rect x="46" y="130" width="228" height="54" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <text x="58" y="152" font-size="11" font-weight="700" fill="#cbd5e1">Tauri 2.0 IPC Commands</text>
+  <text x="58" y="170" font-size="10" fill="#94a3b8">・invoke("save_local_post")</text>
+
+  <rect x="46" y="196" width="228" height="54" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <text x="58" y="218" font-size="11" font-weight="700" fill="#cbd5e1">FTS5 / 5分ガード制御</text>
+  <text x="58" y="236" font-size="10" fill="#94a3b8">・invoke("get_timeline_posts")</text>
+
+  <rect x="46" y="262" width="228" height="60" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="58" y="284" font-size="11" font-weight="700" fill="#a7f3d0">🔒 SQLCipher (AES-256)</text>
+  <text x="58" y="304" font-size="10" fill="#6ee7b7">完全ローカル日記ストレージ</text>
+
+  <!-- ==================== MIDDLE: CLOUD AXUM REST / WSS SERVER ==================== -->
+  <rect x="350" y="75" width="260" height="375" rx="12" fill="url(#cardGrad)" stroke="#6366f1" stroke-width="1.5" filter="url(#shadow)" />
+  <rect x="350" y="75" width="260" height="40" rx="12" fill="#1e1b4b" />
+  <text x="366" y="100" font-size="13" font-weight="800" fill="#a5b4fc">☁️ クラウド Web Server (Axum)</text>
+
+  <rect x="366" y="130" width="228" height="60" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <text x="378" y="152" font-size="11" font-weight="700" fill="#a5b4fc">REST API (/api/v1)</text>
+  <text x="378" y="170" font-size="10" fill="#94a3b8">・/reviews/requests (合議)</text>
+  <text x="378" y="182" font-size="10" fill="#94a3b8">・/stacks (遅延送信スタック)</text>
+
+  <rect x="366" y="202" width="228" height="54" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <text x="378" y="224" font-size="11" font-weight="700" fill="#a5b4fc">WebSocket (/ws/v1)</text>
+  <text x="378" y="242" font-size="10" fill="#94a3b8">・リアルタイム合議通知 ＆ 判定動的更新</text>
+
+  <rect x="366" y="268" width="228" height="60" rx="6" fill="#172554" stroke="#2563eb" stroke-width="1" />
+  <text x="378" y="290" font-size="11" font-weight="700" fill="#bfdbfe">apalis タスクキュー (Redis)</text>
+  <text x="378" y="308" font-size="10" fill="#93c5fd">5分タイマー ＋ 動的未回答除外ロジック</text>
+
+  <!-- ==================== RIGHT: EXTERNAL SNS ADAPTERS ==================== -->
+  <rect x="670" y="75" width="260" height="375" rx="12" fill="url(#cardGrad)" stroke="#8b5cf6" stroke-width="1.5" filter="url(#shadow)" />
+  <rect x="670" y="75" width="260" height="40" rx="12" fill="#2e1065" />
+  <text x="686" y="100" font-size="13" font-weight="800" fill="#c084fc">🌐 外部マルチSNS Publisher</text>
+
+  <rect x="686" y="130" width="228" height="48" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <text x="698" y="152" font-size="11" font-weight="700" fill="#cbd5e1">𝕏 (Twitter) API v2</text>
+  <text x="698" y="168" font-size="10" fill="#94a3b8">OAuth 2.0 PKCE / Rate Limit リトライ</text>
+
+  <rect x="686" y="190" width="228" height="48" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <text x="698" y="212" font-size="11" font-weight="700" fill="#cbd5e1">Bluesky AT Protocol</text>
+  <text x="698" y="228" font-size="10" fill="#94a3b8">com.atproto.repo.createRecord</text>
+
+  <rect x="686" y="250" width="228" height="48" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <text x="698" y="272" font-size="11" font-weight="700" fill="#cbd5e1">Threads Graph API</text>
+  <text x="698" y="288" font-size="10" fill="#94a3b8">Container Publish Endpoint</text>
+
+  <!-- Flow Arrows -->
+  <path d="M 290 155 L 350 155" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 610 155 L 670 155" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)" />
+</svg>

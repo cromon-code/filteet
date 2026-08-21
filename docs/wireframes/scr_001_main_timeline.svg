@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 700" width="100%" height="100%" style="background-color: #0b0f19; font-family: 'Inter', 'Noto Sans JP', sans-serif;">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#111827" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="btnGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <!-- App Background -->
+  <rect width="1040" height="700" fill="url(#bgGrad)" />
+
+  <!-- ==================== LEFT DISCORD-STYLE SIDEBAR ==================== -->
+  <rect x="0" y="0" width="230" height="700" fill="#0f172a" stroke-right="#1e293b" stroke-width="1" />
+
+  <!-- App Logo / Title -->
+  <rect x="0" y="0" width="230" height="56" fill="#131c2e" />
+  <text x="18" y="34" font-size="18" font-weight="800" fill="#60a5fa" letter-spacing="0.5">🛡️ Filteet</text>
+  <text x="180" y="34" font-size="12" fill="#64748b">v2.8</text>
+
+  <!-- Navigation Section 1: Views -->
+  <text x="18" y="82" font-size="11" font-weight="700" fill="#64748b" letter-spacing="1">ビューナビゲーション</text>
+  
+  <!-- Active Channel / View: Timeline -->
+  <rect x="10" y="94" width="210" height="34" rx="6" fill="#1e293b" />
+  <text x="24" y="116" font-size="13" font-weight="700" fill="#60a5fa">📝 タイムライン</text>
+
+  <!-- Inactive Items -->
+  <text x="24" y="152" font-size="13" fill="#94a3b8">🔒 ローカル日記</text>
+  
+  <text x="24" y="188" font-size="13" fill="#94a3b8">⏱️ 送信スタック</text>
+  <rect x="184" y="174" width="20" height="18" rx="9" fill="#ef4444" />
+  <text x="191" y="187" font-size="10" font-weight="800" fill="#ffffff">1</text>
+
+  <text x="24" y="224" font-size="13" fill="#94a3b8">📊 感情カレンダー</text>
+
+  <!-- Navigation Section 2: Tags & Categories -->
+  <line x1="18" y1="246" x2="212" y2="246" stroke="#1e293b" stroke-width="1" />
+  <text x="18" y="268" font-size="11" font-weight="700" fill="#64748b" letter-spacing="1">タグ・カテゴリ</text>
+
+  <text x="24" y="294" font-size="13" fill="#94a3b8"># 仕事 <tspan font-size="11" fill="#475569">(12)</tspan></text>
+  <text x="24" y="324" font-size="13" fill="#94a3b8"># 愚痴 <tspan font-size="11" fill="#475569">(5)</tspan></text>
+  <text x="24" y="354" font-size="13" fill="#94a3b8"># 思考 <tspan font-size="11" fill="#475569">(8)</tspan></text>
+
+  <!-- Navigation Section 3: Organization -->
+  <line x1="18" y1="376" x2="212" y2="376" stroke="#1e293b" stroke-width="1" />
+  <text x="18" y="398" font-size="11" font-weight="700" fill="#64748b" letter-spacing="1">組織・合議グループ</text>
+
+  <text x="24" y="424" font-size="13" fill="#94a3b8">🏢 公式MCN広報部</text>
+
+  <!-- Discord-style User Footer Panel -->
+  <rect x="0" y="644" width="230" height="56" fill="#0b0f19" stroke-top="#1e293b" stroke-width="1" />
+  <circle cx="28" cy="672" r="14" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="23" y="676" font-size="11" fill="#60a5fa">👤</text>
+  <circle cx="38" cy="680" r="4" fill="#22c55e" stroke="#0b0f19" stroke-width="1" />
+
+  <text x="50" y="668" font-size="12" font-weight="700" fill="#e2e8f0">ユーザー名</text>
+  <text x="50" y="682" font-size="10" fill="#22c55e">🔒 SQLCipher 解錠済</text>
+
+  <text x="194" y="677" font-size="16" fill="#94a3b8">⚙️</text>
+
+  <!-- ==================== MAIN WORKSPACE AREA ==================== -->
+  <!-- Top Workspace Header -->
+  <rect x="230" y="0" width="810" height="56" fill="#131c2e" />
+  <text x="250" y="34" font-size="16" font-weight="700" fill="#f8fafc"># 📝 タイムライン</text>
+
+  <!-- Search Bar -->
+  <rect x="520" y="12" width="340" height="32" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1" />
+  <text x="536" y="33" font-size="12" fill="#94a3b8">🔍 tag:愚痴 is:sensitive</text>
+  <rect x="820" y="16" width="32" height="24" rx="12" fill="#334155" />
+  <text x="828" y="32" font-size="10" fill="#cbd5e1">Clear</text>
+
+  <!-- Notifications Icon -->
+  <text x="980" y="34" font-size="16" fill="#94a3b8">🔔</text>
+  <circle cx="994" cy="22" r="5" fill="#ef4444" />
+  <text x="992" y="25" font-size="8" font-weight="800" fill="#ffffff">2</text>
+
+  <!-- Main Content Container -->
+  <!-- 1. Post Composer Card -->
+  <rect x="250" y="72" width="765" height="170" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" filter="url(#shadow)" />
+  <text x="270" y="100" font-size="13" fill="#64748b">今の思考や感情を書き出す... (文字数制限なし / SQLCipher暗号化保管)</text>
+  <text x="270" y="128" font-size="14" fill="#e2e8f0">今日のミーティングでの理不尽な決定について。感情的になりそうだったが、</text>
+  <text x="270" y="150" font-size="14" fill="#e2e8f0">一度スタックに入れて冷静になってからSNS送信する。</text>
+
+  <!-- Composer Separator -->
+  <line x1="270" y1="188" x2="995" y2="188" stroke="#334155" stroke-width="1" />
+
+  <!-- Composer Toolbar -->
+  <rect x="270" y="198" width="90" height="30" rx="6" fill="#1e293b" />
+  <text x="280" y="218" font-size="11" fill="#cbd5e1">📷 画像添付</text>
+
+  <rect x="370" y="198" width="130" height="30" rx="6" fill="#1e293b" />
+  <text x="380" y="218" font-size="11" fill="#cbd5e1">🏷️ センシティブ: OFF</text>
+
+  <!-- SNS Toggle -->
+  <rect x="510" y="198" width="190" height="30" rx="6" fill="#1e1b4b" stroke="#6366f1" stroke-width="1" />
+  <text x="522" y="218" font-size="11" font-weight="700" fill="#a5b4fc">𝕏 SNS送信: ON</text>
+  <text x="620" y="218" font-size="10" fill="#818cf8">(残り 142/280字)</text>
+
+  <!-- Action Buttons -->
+  <rect x="735" y="198" width="115" height="32" rx="6" fill="#334155" />
+  <text x="747" y="219" font-size="11" font-weight="600" fill="#e2e8f0">🔒 ローカル保存</text>
+
+  <rect x="860" y="198" width="135" height="32" rx="6" fill="url(#btnGrad)" />
+  <text x="872" y="219" font-size="11" font-weight="700" fill="#ffffff">🚀 送信スタックへ</text>
+
+  <!-- Filter Pills Bar -->
+  <text x="250" y="270" font-size="12" font-weight="600" fill="#94a3b8">フィルタ:</text>
+  
+  <rect x="300" y="254" width="56" height="26" rx="13" fill="#2563eb" />
+  <text x="314" y="271" font-size="11" font-weight="700" fill="#ffffff">全て</text>
+
+  <rect x="364" y="254" width="80" height="26" rx="13" fill="#1e293b" stroke="#334155" stroke-width="1" />
+  <text x="378" y="271" font-size="11" fill="#94a3b8">日記のみ</text>
+
+  <rect x="452" y="254" width="90" height="26" rx="13" fill="#1e293b" stroke="#334155" stroke-width="1" />
+  <text x="464" y="271" font-size="11" fill="#94a3b8">𝕏 送信済</text>
+
+  <rect x="550" y="254" width="110" height="26" rx="13" fill="#1e293b" stroke="#334155" stroke-width="1" />
+  <text x="562" y="271" font-size="11" fill="#94a3b8">⚠️ センシティブ</text>
+
+  <!-- Timeline Card 1 (Saved 2 mins ago - Cooling Off Active for Share) -->
+  <rect x="250" y="292" width="765" height="150" rx="10" fill="#131c2e" stroke="#1e293b" stroke-width="1" />
+  <!-- Card Header -->
+  <text x="270" y="321" font-size="13" font-weight="700" fill="#f87171">感情: 😠 怒り (72点)</text>
+  <rect x="406" y="308" width="90" height="20" rx="4" fill="#1e293b" />
+  <text x="414" y="322" font-size="10" fill="#94a3b8">🏷️ #仕事 #愚痴</text>
+  <rect x="506" y="308" width="110" height="20" rx="4" fill="#064e3b" />
+  <text x="514" y="322" font-size="10" font-weight="700" fill="#34d399">✅ 𝕏 送信済 (10:15)</text>
+  <text x="860" y="321" font-size="11" fill="#64748b">2026/08/20 08:30</text>
+  
+  <!-- Kebab Menu Button (3 dots) -->
+  <circle cx="985" cy="312" r="2.5" fill="#94a3b8" />
+  <circle cx="985" cy="318" r="2.5" fill="#94a3b8" />
+  <circle cx="985" cy="324" r="2.5" fill="#94a3b8" />
+
+  <!-- Card Body -->
+  <text x="270" y="352" font-size="13" fill="#cbd5e1">今日のミーティングでの理不尽な仕様変更について。感情的になりかけたが、5分遅延</text>
+  <text x="270" y="372" font-size="13" fill="#cbd5e1">タイマーと合議で冷静になれて助かった。文章を整えて安全に投稿完了。</text>
+
+  <!-- Card Footer -->
+  <line x1="270" y1="394" x2="995" y2="394" stroke="#1e293b" stroke-width="1" />
+  
+  <!-- F-004 Cooling off Guarded Button (Disabled) -->
+  <rect x="270" y="404" width="180" height="24" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1" />
+  <text x="282" y="420" font-size="11" fill="#64748b">⏳ 手動共有ガード中 (03:42)</text>
+
+  <rect x="850" y="404" width="145" height="22" rx="11" fill="#064e3b" />
+  <text x="862" y="419" font-size="11" font-weight="700" fill="#6ee7b7">🛡️ AIリスク: 15 (安全)</text>
+
+  <!-- Timeline Card 2 (Saved 10 mins ago - Share Enabled) -->
+  <rect x="250" y="456" width="765" height="150" rx="10" fill="#131c2e" stroke="#1e293b" stroke-width="1" />
+  <text x="270" y="484" font-size="13" font-weight="700" fill="#6ee7b7">感情: 😌 平穏</text>
+  <rect x="366" y="471" width="160" height="20" rx="4" fill="#1e293b" />
+  <text x="374" y="485" font-size="10" fill="#94a3b8">🔒 完全ローカル日記 (外部通信なし)</text>
+  <text x="860" y="484" font-size="11" fill="#64748b">2026/08/19 23:10</text>
+
+  <!-- Active Kebab Button (Blue) -->
+  <circle cx="985" cy="475" r="2.5" fill="#60a5fa" />
+  <circle cx="985" cy="481" r="2.5" fill="#60a5fa" />
+  <circle cx="985" cy="487" r="2.5" fill="#60a5fa" />
+
+  <!-- Kebab Dropdown Menu Box -->
+  <rect x="870" y="494" width="125" height="66" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1" filter="url(#shadow)" />
+  <text x="884" y="516" font-size="12" fill="#cbd5e1">✏️ 本文の編集</text>
+  <line x1="878" y1="526" x2="988" y2="526" stroke="#334155" stroke-width="1" />
+  <text x="884" y="546" font-size="12" font-weight="600" fill="#ef4444">🗑️ 投稿の削除</text>
+
+  <text x="270" y="519" font-size="13" fill="#cbd5e1">夜の散歩。風が気持ち良い。誰にも見せない自分だけの思考ログ。</text>
+  
+  <!-- Active Manual Share Button -->
+  <rect x="270" y="568" width="150" height="24" rx="12" fill="#1d4ed8" />
+  <text x="282" y="584" font-size="11" font-weight="700" fill="#ffffff">🔗 外部へ手動共有</text>
+</svg>

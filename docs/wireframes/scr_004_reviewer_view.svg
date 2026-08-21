@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="100%" style="background-color: #0b0f19; font-family: 'Inter', 'Noto Sans JP', sans-serif;">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="approveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <linearGradient id="rejectGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#dc2626" />
+      <stop offset="100%" stop-color="#ef4444" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="620" fill="url(#bgGrad)" />
+
+  <!-- Header -->
+  <rect x="0" y="0" width="960" height="56" fill="#131c2e" />
+  <text x="24" y="35" font-size="18" font-weight="800" fill="#60a5fa">Filteet</text>
+  <text x="100" y="35" font-size="14" font-weight="700" fill="#e2e8f0">| 投稿審査コンソール (改ざん防止・承認専用)</text>
+  <text x="830" y="35" font-size="12" fill="#94a3b8">👤 監督者A</text>
+
+  <!-- Notice Banner -->
+  <rect x="24" y="70" width="912" height="34" rx="6" fill="#451a03" stroke="#b45309" stroke-width="1" />
+  <text x="44" y="92" font-size="12" font-weight="600" fill="#fde68a">⚠️ 注意: 監督者は本文および添付画像の編集・添削を行うことはできません（改ざん防止仕様）。</text>
+
+  <!-- Main Card -->
+  <rect x="24" y="116" width="912" height="480" rx="12" fill="#131c2e" stroke="#1e293b" stroke-width="1.5" />
+
+  <!-- Card Meta Info -->
+  <text x="44" y="148" font-size="13" font-weight="700" fill="#60a5fa">審査対象投稿 #STK-8925</text>
+  <text x="220" y="148" font-size="12" fill="#e2e8f0">投稿者: <tspan font-weight="700" fill="#a5b4fc">@タレントA</tspan> (所属: VTuber事業部)</text>
+  
+  <rect x="650" y="132" width="260" height="26" rx="13" fill="#451a03" stroke="#d97706" stroke-width="1" />
+  <text x="664" y="149" font-size="11" font-weight="700" fill="#fef3c7">⌛ 回答期限: 残り 18 分 42 秒 (30分制限)</text>
+
+  <!-- Non-editable Post Text Box -->
+  <text x="44" y="190" font-size="12" font-weight="600" fill="#94a3b8">🔒 投稿本文 (改ざん不可・原文表示):</text>
+  <rect x="44" y="200" width="872" height="80" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <text x="64" y="230" font-size="14" fill="#f8fafc">今日の配信もお疲れ様でした！次回は新しい衣装をお披露目できるかも...？</text>
+  <text x="64" y="255" font-size="14" fill="#f8fafc">みんな楽しみに待っててね！ #VTuber #告知</text>
+
+  <!-- Attached Media Placeholders -->
+  <text x="44" y="305" font-size="12" font-weight="600" fill="#94a3b8">添付メディア:</text>
+  <rect x="44" y="315" width="100" height="60" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1" />
+  <text x="60" y="350" font-size="11" fill="#94a3b8">🖼️ image_01</text>
+  <rect x="156" y="315" width="100" height="60" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1" />
+  <text x="172" y="350" font-size="11" fill="#94a3b8">🖼️ image_02</text>
+
+  <!-- AI Analysis Summary -->
+  <rect x="280" y="315" width="636" height="60" rx="6" fill="#062c1d" stroke="#047857" stroke-width="1" />
+  <text x="296" y="338" font-size="12" font-weight="700" fill="#34d399">🛡️ AI自動判定: 炎上リスク 08点 (極めて安全)</text>
+  <text x="296" y="360" font-size="11" fill="#a7f3d0">・感情分類: 😃 喜び・告知 (Positive)   ・検出リスクキーワード: なし</text>
+
+  <!-- Comment / Memo Input -->
+  <text x="44" y="405" font-size="12" font-weight="600" fill="#94a3b8">審査コメントメモ (任意):</text>
+  <rect x="44" y="415" width="872" height="40" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <text x="60" y="440" font-size="12" fill="#94a3b8">告知内容・画像ともに問題ありません。</text>
+
+  <!-- Vote Buttons -->
+  <rect x="200" y="520" width="250" height="46" rx="8" fill="url(#rejectGrad)" />
+  <text x="260" y="548" font-size="15" font-weight="700" fill="#ffffff">❌ 非承認 (却下)</text>
+
+  <rect x="510" y="520" width="250" height="46" rx="8" fill="url(#approveGrad)" />
+  <text x="568" y="548" font-size="15" font-weight="700" fill="#ffffff">✅ 承認する (Approve)</text>
+</svg>

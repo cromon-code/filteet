@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 700" width="100%" height="100%" style="background-color: #0b0f19; font-family: 'Inter', 'Noto Sans JP', sans-serif;">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#111827" stop-opacity="0.9" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1040" height="700" fill="url(#bgGrad)" />
+
+  <!-- ==================== LEFT SIDEBAR ==================== -->
+  <rect x="0" y="0" width="230" height="700" fill="#0f172a" stroke-right="#1e293b" stroke-width="1" />
+
+  <!-- App Logo / Title -->
+  <rect x="0" y="0" width="230" height="56" fill="#131c2e" />
+  <text x="18" y="34" font-size="18" font-weight="800" fill="#60a5fa" letter-spacing="0.5">🛡️ Filteet</text>
+  <text x="180" y="34" font-size="12" fill="#64748b">v2.8</text>
+
+  <!-- Navigation Items -->
+  <text x="18" y="82" font-size="11" font-weight="700" fill="#64748b" letter-spacing="1">ビューナビゲーション</text>
+  
+  <text x="24" y="116" font-size="13" fill="#94a3b8">📝 タイムライン</text>
+  <text x="24" y="152" font-size="13" fill="#94a3b8">🔒 ローカル日記</text>
+  <text x="24" y="188" font-size="13" fill="#94a3b8">⏱️ 送信スタック</text>
+
+  <!-- Active Channel: 📊 感情カレンダー -->
+  <rect x="10" y="204" width="210" height="34" rx="6" fill="#1e293b" />
+  <text x="24" y="226" font-size="13" font-weight="700" fill="#60a5fa">📊 感情分析・カレンダー</text>
+
+  <line x1="18" y1="256" x2="212" y2="256" stroke="#1e293b" stroke-width="1" />
+  <text x="18" y="278" font-size="11" font-weight="700" fill="#64748b" letter-spacing="1">タグ・カテゴリ</text>
+  <text x="24" y="304" font-size="13" fill="#94a3b8"># 仕事 <tspan font-size="11" fill="#475569">(12)</tspan></text>
+  <text x="24" y="334" font-size="13" fill="#94a3b8"># 愚痴 <tspan font-size="11" fill="#475569">(5)</tspan></text>
+  <text x="24" y="364" font-size="13" fill="#94a3b8"># 思考 <tspan font-size="11" fill="#475569">(8)</tspan></text>
+
+  <!-- User Footer Panel -->
+  <rect x="0" y="644" width="230" height="56" fill="#0b0f19" stroke-top="#1e293b" stroke-width="1" />
+  <circle cx="28" cy="672" r="14" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="23" y="676" font-size="11" fill="#60a5fa">👤</text>
+  <text x="50" y="668" font-size="12" font-weight="700" fill="#e2e8f0">ユーザー名</text>
+  <text x="50" y="682" font-size="10" fill="#22c55e">🔒 SQLCipher 解錠済</text>
+
+  <!-- ==================== MAIN WORKSPACE AREA ==================== -->
+  <!-- Top Workspace Header -->
+  <rect x="230" y="0" width="810" height="56" fill="#131c2e" />
+  <text x="250" y="34" font-size="16" font-weight="700" fill="#f8fafc"># 📊 感情分析 ＆ 月間カレンダー</text>
+
+  <!-- Month Selector Dropdown -->
+  <rect x="560" y="12" width="140" height="32" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1" />
+  <text x="576" y="33" font-size="12" font-weight="700" fill="#e2e8f0">📅 2026年 8月 ▼</text>
+
+  <!-- Report Export Button -->
+  <rect x="715" y="12" width="130" height="32" rx="6" fill="#1d4ed8" />
+  <text x="730" y="33" font-size="12" font-weight="700" fill="#ffffff">📄 月間レポート</text>
+
+  <!-- Main Content Grid -->
+  <!-- Top Left: Calendar Grid Card -->
+  <rect x="250" y="72" width="460" height="310" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" filter="url(#shadow)" />
+  <text x="270" y="100" font-size="14" font-weight="700" fill="#60a5fa">月間感情ヒートマップ (2026年8月)</text>
+
+  <!-- Days of Week Header -->
+  <text x="278" y="130" font-size="11" font-weight="700" fill="#ef4444">日</text>
+  <text x="338" y="130" font-size="11" font-weight="700" fill="#cbd5e1">月</text>
+  <text x="398" y="130" font-size="11" font-weight="700" fill="#cbd5e1">火</text>
+  <text x="458" y="130" font-size="11" font-weight="700" fill="#cbd5e1">水</text>
+  <text x="518" y="130" font-size="11" font-weight="700" fill="#cbd5e1">木</text>
+  <text x="578" y="130" font-size="11" font-weight="700" fill="#cbd5e1">金</text>
+  <text x="638" y="130" font-size="11" font-weight="700" fill="#60a5fa">土</text>
+
+  <!-- Calendar Grid Boxes (7 cols x 5 rows) -->
+  <!-- Row 1 (Aug 1 is Sat) -->
+  <rect x="630" y="142" width="48" height="36" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="640" y="164" font-size="12" fill="#e2e8f0">1</text>
+
+  <!-- Row 2 (Aug 2 - 8) -->
+  <rect x="270" y="186" width="48" height="36" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="280" y="208" font-size="12" fill="#e2e8f0">2</text>
+  
+  <rect x="330" y="186" width="48" height="36" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="340" y="208" font-size="12" fill="#e2e8f0">3</text>
+
+  <rect x="390" y="186" width="48" height="36" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="1" />
+  <text x="400" y="208" font-size="12" fill="#e2e8f0">4</text>
+
+  <rect x="450" y="186" width="48" height="36" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="460" y="208" font-size="12" fill="#e2e8f0">5</text>
+
+  <rect x="510" y="186" width="48" height="36" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="520" y="208" font-size="12" fill="#e2e8f0">6</text>
+
+  <rect x="570" y="186" width="48" height="36" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="1" />
+  <text x="580" y="208" font-size="12" fill="#e2e8f0">7</text>
+
+  <rect x="630" y="186" width="48" height="36" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="640" y="208" font-size="12" fill="#e2e8f0">8</text>
+
+  <!-- Row 3 (Aug 9 - 15) -->
+  <rect x="270" y="230" width="48" height="36" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="280" y="252" font-size="12" fill="#e2e8f0">9</text>
+
+  <rect x="330" y="230" width="48" height="36" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="340" y="252" font-size="12" fill="#e2e8f0">10</text>
+
+  <rect x="390" y="230" width="48" height="36" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="400" y="252" font-size="12" fill="#e2e8f0">11</text>
+
+  <rect x="450" y="230" width="48" height="36" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="1" />
+  <text x="460" y="252" font-size="12" fill="#e2e8f0">12</text>
+
+  <rect x="510" y="230" width="48" height="36" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="520" y="252" font-size="12" fill="#e2e8f0">13</text>
+
+  <rect x="570" y="230" width="48" height="36" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="580" y="252" font-size="12" fill="#e2e8f0">14</text>
+
+  <rect x="630" y="230" width="48" height="36" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="640" y="252" font-size="12" fill="#e2e8f0">15</text>
+
+  <!-- Row 4 (Aug 16 - 20 Active) -->
+  <rect x="270" y="274" width="48" height="36" rx="6" fill="#064e3b" />
+  <text x="280" y="296" font-size="12" fill="#e2e8f0">16</text>
+
+  <rect x="330" y="274" width="48" height="36" rx="6" fill="#064e3b" />
+  <text x="340" y="296" font-size="12" fill="#e2e8f0">17</text>
+
+  <rect x="390" y="274" width="48" height="36" rx="6" fill="#064e3b" />
+  <text x="400" y="296" font-size="12" fill="#e2e8f0">18</text>
+
+  <rect x="450" y="274" width="48" height="36" rx="6" fill="#064e3b" />
+  <text x="460" y="296" font-size="12" fill="#e2e8f0">19</text>
+
+  <!-- Today: Aug 20 (Active Highlight) -->
+  <rect x="510" y="274" width="48" height="36" rx="6" fill="#451a03" stroke="#2563eb" stroke-width="2.5" />
+  <text x="518" y="296" font-size="12" font-weight="800" fill="#60a5fa">20</text>
+
+  <!-- Legend Bar -->
+  <text x="270" y="345" font-size="11" fill="#94a3b8">凡例: </text>
+  <rect x="305" y="334" width="14" height="14" rx="3" fill="#064e3b" />
+  <text x="325" y="345" font-size="11" fill="#cbd5e1">安定ポジティブ</text>
+
+  <rect x="415" y="334" width="14" height="14" rx="3" fill="#451a03" />
+  <text x="435" y="345" font-size="11" fill="#cbd5e1">軽度警戒</text>
+
+  <rect x="495" y="334" width="14" height="14" rx="3" fill="#7f1d1d" />
+  <text x="515" y="345" font-size="11" fill="#cbd5e1">高感情・怒り</text>
+
+  <!-- Top Right: Ratio Breakdown Card -->
+  <rect x="725" y="72" width="290" height="310" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" filter="url(#shadow)" />
+  <text x="745" y="100" font-size="14" font-weight="700" fill="#60a5fa">月間感情比率ブレイクダウン</text>
+
+  <text x="745" y="136" font-size="12" font-weight="700" fill="#34d399">😃 ポジティブ / 安定: 45%</text>
+  <rect x="745" y="146" width="250" height="12" rx="6" fill="#1e293b" />
+  <rect x="745" y="146" width="112" height="12" rx="6" fill="#10b981" />
+
+  <text x="745" y="186" font-size="12" font-weight="700" fill="#60a5fa">😌 ニュートラル / 平穏: 25%</text>
+  <rect x="745" y="196" width="250" height="12" rx="6" fill="#1e293b" />
+  <rect x="745" y="196" width="62" height="12" rx="6" fill="#3b82f6" />
+
+  <text x="745" y="236" font-size="12" font-weight="700" fill="#f87171">😠 怒り / 愚痴: 30%</text>
+  <rect x="745" y="246" width="250" height="12" rx="6" fill="#1e293b" />
+  <rect x="745" y="246" width="75" height="12" rx="6" fill="#ef4444" />
+
+  <rect x="745" y="280" width="250" height="80" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <text x="755" y="302" font-size="11" font-weight="700" fill="#cbd5e1">🤖 解析エンジン状態</text>
+  <text x="755" y="322" font-size="10" fill="#94a3b8">・Free: ローカル極性辞書 (形態素)</text>
+  <text x="755" y="340" font-size="10" fill="#94a3b8">・Pro: LLM Structured Output</text>
+
+  <!-- Bottom Section: Selected Date Logs (2026/08/20) -->
+  <rect x="250" y="400" width="765" height="270" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" filter="url(#shadow)" />
+  <text x="270" y="428" font-size="14" font-weight="700" fill="#e2e8f0">選択した日（2026年8月20日 今日）の感情ログ <tspan fill="#60a5fa" font-size="12">(2 件)</tspan></text>
+
+  <!-- Log 1 -->
+  <rect x="270" y="442" width="725" height="95" rx="8" fill="#131c2e" stroke="#1e293b" stroke-width="1" />
+  <text x="290" y="466" font-size="12" font-weight="700" fill="#f87171">08:30 | 感情: 😠 怒り (72点)</text>
+  <rect x="440" y="452" width="90" height="20" rx="4" fill="#1e293b" />
+  <text x="448" y="466" font-size="10" fill="#94a3b8">🏷️ #仕事 #愚痴</text>
+  <text x="290" y="492" font-size="13" fill="#cbd5e1">今日のミーティングでの理不尽な仕様変更について。感情的になりかけたが、5分遅延タイマーで冷静になれて助かった。</text>
+
+  <!-- Log 2 -->
+  <rect x="270" y="552" width="725" height="95" rx="8" fill="#131c2e" stroke="#1e293b" stroke-width="1" />
+  <text x="290" y="576" font-size="12" font-weight="700" fill="#34d399">07:15 | 感情: 😃 喜び (85点)</text>
+  <rect x="440" y="562" width="90" height="20" rx="4" fill="#1e293b" />
+  <text x="448" y="576" font-size="10" fill="#94a3b8">🏷️ #開発 #成果</text>
+  <text x="290" y="602" font-size="13" fill="#cbd5e1">今日リリース予定のUIモックアップ、かなり良い仕上がり！ベクターSVGでの可視化も非常にスムーズ。</text>
+</svg>
