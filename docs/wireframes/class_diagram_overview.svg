@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="100%" height="100%" style="background-color: #0b0f19; font-family: 'Inter', 'Noto Sans JP', sans-serif;">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="clientBox" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="cloudBox" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172554" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="520" fill="url(#bgGrad)" />
+
+  <!-- Top Header Bar -->
+  <rect x="0" y="0" width="1000" height="50" fill="#131c2e" />
+  <text x="24" y="32" font-size="16" font-weight="800" fill="#60a5fa">Filteet | 主要クラス設計鳥瞰図 (Client Local Domain ＆ Cloud Service Domain)</text>
+
+  <!-- ==================== LEFT: CLIENT DOMAIN ==================== -->
+  <rect x="25" y="70" width="455" height="425" rx="12" fill="url(#clientBox)" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)" />
+  <rect x="25" y="70" width="455" height="40" rx="12" fill="#1e293b" />
+  <text x="45" y="96" font-size="13" font-weight="800" fill="#60a5fa">💻 Client Domain (Tauri 2.0 Rust Core)</text>
+
+  <!-- Class 1: LocalPostController -->
+  <rect x="45" y="125" width="200" height="95" rx="6" fill="#0f172a" stroke="#3b82f6" stroke-width="1" />
+  <rect x="45" y="125" width="200" height="24" fill="#1e293b" />
+  <text x="55" y="141" font-size="11" font-weight="700" fill="#93c5fd">«Control» LocalPostController</text>
+  <text x="55" y="162" font-size="10" fill="#94a3b8">+ save_local_post(content)</text>
+  <text x="55" y="178" font-size="10" fill="#94a3b8">+ trigger_manual_share(post_id)</text>
+  <text x="55" y="194" font-size="10" fill="#94a3b8">+ search_posts(query)</text>
+
+  <!-- Class 2: CoolingOffGuardService -->
+  <rect x="265" y="125" width="200" height="95" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1" />
+  <rect x="265" y="125" width="200" height="24" fill="#064e3b" />
+  <text x="275" y="141" font-size="11" font-weight="700" fill="#a7f3d0">«Service» CoolingOffGuardService</text>
+  <text x="275" y="162" font-size="10" fill="#94a3b8">+ is_guarded(unlocked_at)</text>
+  <text x="275" y="178" font-size="10" fill="#94a3b8">+ calc_unlock_time(now, 5m)</text>
+  <text x="275" y="194" font-size="10" fill="#34d399">+ check_manual_share_permission()</text>
+
+  <!-- Class 3: SqliteRepository -->
+  <rect x="45" y="240" width="200" height="110" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <rect x="45" y="240" width="200" height="24" fill="#1e293b" />
+  <text x="55" y="256" font-size="11" font-weight="700" fill="#cbd5e1">«Repository» SqliteRepository</text>
+  <text x="55" y="276" font-size="10" fill="#94a3b8">- db_connection: SQLCipher</text>
+  <text x="55" y="294" font-size="10" fill="#94a3b8">+ insert_post(Post)</text>
+  <text x="55" y="310" font-size="10" fill="#94a3b8">+ query_fts5(trigram_query)</text>
+  <text x="55" y="326" font-size="10" fill="#94a3b8">+ update_manual_share_flag()</text>
+
+  <!-- Entity: Post -->
+  <rect x="265" y="240" width="200" height="110" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <rect x="265" y="240" width="200" height="24" fill="#1e293b" />
+  <text x="275" y="256" font-size="11" font-weight="700" fill="#cbd5e1">«Entity» Post</text>
+  <text x="275" y="276" font-size="10" fill="#94a3b8">- id: ULID</text>
+  <text x="275" y="292" font-size="10" fill="#94a3b8">- content: String (Encrypted)</text>
+  <text x="275" y="308" font-size="10" fill="#94a3b8">- emotion_score: i32</text>
+  <text x="275" y="324" font-size="10" fill="#94a3b8">- manual_share_unlocked_at: DateTime</text>
+
+  <!-- FtsService -->
+  <rect x="45" y="370" width="420" height="105" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <rect x="45" y="370" width="420" height="24" fill="#1e293b" />
+  <text x="55" y="386" font-size="11" font-weight="700" fill="#cbd5e1">«Service» FtsTrigramSearchService</text>
+  <text x="55" y="408" font-size="10" fill="#94a3b8">+ build_fts_query(user_text) -&gt; String</text>
+  <text x="55" y="424" font-size="10" fill="#94a3b8">+ execute_search(query, filter) -&gt; Vec&lt;Post&gt;</text>
+  <text x="55" y="440" font-size="10" fill="#34d399">・FTS5 自動同期トリガー（INSERT/UPDATE/DELETE）と完全非同期接続</text>
+
+  <!-- ==================== RIGHT: CLOUD DOMAIN ==================== -->
+  <rect x="520" y="70" width="455" height="425" rx="12" fill="url(#cloudBox)" stroke="#6366f1" stroke-width="1.5" filter="url(#shadow)" />
+  <rect x="520" y="70" width="455" height="40" rx="12" fill="#1e1b4b" />
+  <text x="540" y="96" font-size="13" font-weight="800" fill="#a5b4fc">☁️ Cloud Service Domain (Axum Backend)</text>
+
+  <!-- Class: ConsensusEngine -->
+  <rect x="540" y="125" width="205" height="110" rx="6" fill="#0f172a" stroke="#6366f1" stroke-width="1" />
+  <rect x="540" y="125" width="205" height="24" fill="#1e1b4b" />
+  <text x="550" y="141" font-size="11" font-weight="700" fill="#c084fc">«Domain Engine» ConsensusEngine</text>
+  <text x="550" y="162" font-size="10" fill="#94a3b8">+ evaluate_vote(request_id, decision)</text>
+  <text x="550" y="178" font-size="10" fill="#f59e0b">+ resolve_timeout(request_id)</text>
+  <text x="550" y="194" font-size="10" fill="#94a3b8">+ exclude_unresponsive_reviewers()</text>
+  <text x="550" y="210" font-size="10" fill="#34d399">+ calc_dynamic_quorum()</text>
+
+  <!-- Class: ApalisWorkerQueue -->
+  <rect x="760" y="125" width="200" height="110" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-width="1" />
+  <rect x="760" y="125" width="200" height="24" fill="#451a03" />
+  <text x="770" y="141" font-size="11" font-weight="700" fill="#fbbf24">«Worker» ApalisWorkerQueue</text>
+  <text x="770" y="162" font-size="10" fill="#94a3b8">+ schedule_cooling_off_job(5m)</text>
+  <text x="770" y="178" font-size="10" fill="#94a3b8">+ handle_timeout_event()</text>
+  <text x="770" y="194" font-size="10" fill="#94a3b8">+ trigger_auto_purge(5m_after)</text>
+
+  <!-- Class: PublisherService -->
+  <rect x="540" y="250" width="205" height="105" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <rect x="540" y="250" width="205" height="24" fill="#1e293b" />
+  <text x="550" y="266" font-size="11" font-weight="700" fill="#cbd5e1">«Service» PublisherService</text>
+  <text x="550" y="286" font-size="10" fill="#94a3b8">+ publish_parallel(targets, content)</text>
+  <text x="550" y="302" font-size="10" fill="#94a3b8">+ retry_single_target(stack_id, sns)</text>
+  <text x="550" y="318" font-size="10" fill="#94a3b8">- decrypt_oauth_token(user_id)</text>
+
+  <!-- Entity: ReviewRequest -->
+  <rect x="760" y="250" width="200" height="105" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <rect x="760" y="250" width="200" height="24" fill="#1e293b" />
+  <text x="770" y="266" font-size="11" font-weight="700" fill="#cbd5e1">«Entity» ReviewRequest</text>
+  <text x="770" y="286" font-size="10" fill="#94a3b8">- id: UUID</text>
+  <text x="770" y="302" font-size="10" fill="#94a3b8">- consensus_rule: String</text>
+  <text x="770" y="318" font-size="10" fill="#94a3b8">- status: ReviewStatus</text>
+
+  <!-- SNS Adapters Group -->
+  <rect x="540" y="370" width="420" height="105" rx="6" fill="#0f172a" stroke="#8b5cf6" stroke-width="1" />
+  <rect x="540" y="370" width="420" height="24" fill="#2e1065" />
+  <text x="550" y="386" font-size="11" font-weight="700" fill="#c084fc">«Adapters» Multi-SNS Adapter Package</text>
+  <text x="550" y="408" font-size="10" fill="#94a3b8">・TwitterAdapter :: post_tweet(OAuth2Token, text, media)</text>
+  <text x="550" y="424" font-size="10" fill="#94a3b8">・BlueskyAdapter :: create_record(AtProtocolSession, text)</text>
+  <text x="550" y="440" font-size="10" fill="#94a3b8">・ThreadsAdapter :: publish_container(GraphToken, text)</text>
+</svg>

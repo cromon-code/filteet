@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" width="100%" height="100%" style="background-color: #0b0f19; font-family: 'Inter', 'Noto Sans JP', sans-serif;">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="boxLocal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="boxCloud" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172554" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b" />
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="580" fill="url(#bgGrad)" />
+
+  <!-- Top Header Bar -->
+  <rect x="0" y="0" width="1000" height="50" fill="#131c2e" />
+  <text x="24" y="32" font-size="16" font-weight="800" fill="#60a5fa">Filteet | 全体状態遷移体系図 (State Machine Architecture Diagram)</text>
+
+  <!-- ==================== TOP: LOCAL POST STATE MACHINE ==================== -->
+  <rect x="25" y="70" width="950" height="150" rx="12" fill="url(#boxLocal)" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)" />
+  <rect x="25" y="70" width="950" height="32" rx="12" fill="#1e293b" />
+  <text x="45" y="91" font-size="12" font-weight="800" fill="#60a5fa">🔒 クライアントローカル投稿 (Local Post Lifecycle)</text>
+
+  <!-- State 1: Draft -->
+  <rect x="55" y="125" width="110" height="42" rx="21" fill="#0f172a" stroke="#64748b" stroke-width="1.5" />
+  <text x="110" y="151" font-size="11" font-weight="700" fill="#e2e8f0" text-anchor="middle">Draft (下書き)</text>
+
+  <!-- Arrow 1: Save -->
+  <path d="M 165 146 L 245 146" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrowBlue)" />
+  <text x="205" y="138" font-size="10" fill="#93c5fd" text-anchor="middle">save_local_post()</text>
+
+  <!-- State 2: GuardedLocal -->
+  <rect x="245" y="125" width="160" height="42" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="325" y="144" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="middle">GuardedLocal</text>
+  <text x="325" y="158" font-size="9" fill="#fde047" text-anchor="middle">⏳ 5分手動共有ガード中</text>
+
+  <!-- Arrow 2: 5m Timeout -->
+  <path d="M 405 146 L 505 146" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+  <text x="455" y="138" font-size="10" fill="#34d399" text-anchor="middle">5分経過 (Timer Expired)</text>
+
+  <!-- State 3: UnlockedLocal -->
+  <rect x="505" y="125" width="150" height="42" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5" />
+  <text x="580" y="144" font-size="11" font-weight="700" fill="#a7f3d0" text-anchor="middle">UnlockedLocal</text>
+  <text x="580" y="158" font-size="9" fill="#6ee7b7" text-anchor="middle">🔗 外部手動共有 解錠済</text>
+
+  <!-- Arrow 3: Manual Share -->
+  <path d="M 655 146 L 755 146" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+  <text x="705" y="138" font-size="10" fill="#34d399" text-anchor="middle">trigger_manual_share()</text>
+
+  <!-- State 4: ManualShared -->
+  <rect x="755" y="125" width="140" height="42" rx="8" fill="#1e1b4b" stroke="#8b5cf6" stroke-width="1.5" />
+  <text x="825" y="144" font-size="11" font-weight="700" fill="#c084fc" text-anchor="middle">ManualShared</text>
+  <text x="825" y="158" font-size="9" fill="#ddd6fe" text-anchor="middle">is_manual_shared = true</text>
+
+
+  <!-- ==================== BOTTOM LEFT: CLOUD CONSENSUS STATE MACHINE ==================== -->
+  <rect x="25" y="240" width="460" height="315" rx="12" fill="url(#boxCloud)" stroke="#6366f1" stroke-width="1.5" filter="url(#shadow)" />
+  <rect x="25" y="240" width="460" height="32" rx="12" fill="#1e1b4b" />
+  <text x="45" y="261" font-size="12" font-weight="800" fill="#a5b4fc">⚙️ 合議リクエスト状態遷移 (ReviewRequest)</text>
+
+  <!-- State: PendingReview -->
+  <rect x="45" y="290" width="130" height="40" rx="8" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" />
+  <text x="110" y="309" font-size="11" font-weight="700" fill="#a5b4fc" text-anchor="middle">PendingReview</text>
+  <text x="110" y="322" font-size="9" fill="#cbd5e1" text-anchor="middle">監督者回答待ち</text>
+
+  <!-- Branch 1: Vote Approved -->
+  <path d="M 175 300 L 290 300" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+  <text x="232" y="292" font-size="9" fill="#34d399" text-anchor="middle">規定数承認達成</text>
+
+  <rect x="290" y="285" width="165" height="36" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.5" />
+  <text x="372" y="307" font-size="10" font-weight="700" fill="#a7f3d0" text-anchor="middle">ApprovedConsensus (可決)</text>
+
+  <!-- Branch 2: Timeout Dynamic Resolution -->
+  <path d="M 110 330 L 110 400" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrowAmber)" />
+  <text x="115" y="365" font-size="9" fill="#fbbf24">⏱️ 制限時間到達</text>
+  <text x="115" y="378" font-size="9" fill="#fbbf24">(未回答除外・動的判定)</text>
+
+  <rect x="45" y="400" width="190" height="42" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="140" y="419" font-size="10" font-weight="700" fill="#fbbf24" text-anchor="middle">ExpiredDynamicResolved</text>
+  <text x="140" y="433" font-size="9" fill="#fde047" text-anchor="middle">未対応者除外により可決</text>
+
+  <!-- Branch 3: Rejected / Expired Failed -->
+  <path d="M 110 330 L 290 380" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arrowRed)" />
+  <rect x="290" y="365" width="165" height="36" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.5" />
+  <text x="372" y="387" font-size="10" font-weight="700" fill="#fca5a5" text-anchor="middle">Rejected / ExpiredFailed</text>
+
+  <!-- Flow to Purged -->
+  <path d="M 372 321 L 372 470" stroke="#a5b4fc" stroke-width="1.5" marker-end="url(#arrowBlue)" />
+  <path d="M 140 442 L 140 490 L 290 490" stroke="#a5b4fc" stroke-width="1.5" marker-end="url(#arrowBlue)" />
+
+  <!-- Final State: Purged -->
+  <rect x="290" y="470" width="165" height="40" rx="20" fill="#0f172a" stroke="#6366f1" stroke-width="1.5" />
+  <text x="372" y="489" font-size="10" font-weight="800" fill="#a5b4fc" text-anchor="middle">Purged (5分後自動物理消去)</text>
+  <text x="372" y="502" font-size="8" fill="#94a3b8" text-anchor="middle">Zero-Knowledge Governance</text>
+
+
+  <!-- ==================== BOTTOM RIGHT: PUBLISH STACK STATE MACHINE ==================== -->
+  <rect x="515" y="240" width="460" height="315" rx="12" fill="url(#boxCloud)" stroke="#8b5cf6" stroke-width="1.5" filter="url(#shadow)" />
+  <rect x="515" y="240" width="460" height="32" rx="12" fill="#2e1065" />
+  <text x="535" y="261" font-size="12" font-weight="800" fill="#c084fc">⏱️ 送信スタック ＆ マルチSNS状態遷移 (PublishStack)</text>
+
+  <!-- State: QueuedDelay -->
+  <rect x="535" y="290" width="140" height="40" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="605" y="309" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="middle">QueuedDelay</text>
+  <text x="605" y="322" font-size="9" fill="#fde047" text-anchor="middle">⏱️ 5分遅延バッファ待機中</text>
+
+  <!-- Cancel Transition -->
+  <path d="M 605 330 L 605 400" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arrowRed)" />
+  <text x="610" y="365" font-size="9" fill="#fca5a5">手動キャンセル</text>
+
+  <rect x="535" y="400" width="140" height="40" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.5" />
+  <text x="605" y="419" font-size="10" font-weight="700" fill="#fca5a5" text-anchor="middle">CancelledByUser</text>
+  <text x="605" y="432" font-size="8" fill="#fecaca" text-anchor="middle">ローカル下書き退避</text>
+
+  <!-- Publish Transition -->
+  <path d="M 675 310 L 775 310" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+  <text x="725" y="302" font-size="9" fill="#34d399" text-anchor="middle">5分経過/即時</text>
+
+  <rect x="775" y="290" width="170" height="40" rx="8" fill="#172554" stroke="#2563eb" stroke-width="1.5" />
+  <text x="860" y="309" font-size="11" font-weight="700" fill="#93c5fd" text-anchor="middle">Publishing (並行送信)</text>
+
+  <!-- Success All -->
+  <path d="M 860 330 L 860 400" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+  <rect x="775" y="400" width="170" height="40" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.5" />
+  <text x="860" y="419" font-size="10" font-weight="700" fill="#a7f3d0" text-anchor="middle">CompletedAll (全SNS成功)</text>
+
+  <!-- Partial Fail -->
+  <path d="M 860 440 L 860 475" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrowAmber)" />
+  <text x="865" y="460" font-size="9" fill="#fbbf24">一部失敗(429等)</text>
+
+  <rect x="775" y="475" width="170" height="40" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="860" y="494" font-size="10" font-weight="700" fill="#fbbf24" text-anchor="middle">PartiallyFailed (リトライ待機)</text>
+
+  <!-- Retry Arrow back to Publishing -->
+  <path d="M 945 495 C 980 495 980 310 945 310" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrowAmber)" />
+  <text x="965" y="400" font-size="8" fill="#fbbf24">単独リトライ</text>
+</svg>

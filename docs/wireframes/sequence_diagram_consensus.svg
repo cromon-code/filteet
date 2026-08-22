@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="100%" height="100%" style="background-color: #0b0f19; font-family: 'Inter', 'Noto Sans JP', sans-serif;">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5" />
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#60a5fa" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="560" fill="url(#bgGrad)" />
+
+  <!-- Top Header Bar -->
+  <rect x="0" y="0" width="1000" height="50" fill="#131c2e" />
+  <text x="24" y="32" font-size="16" font-weight="800" fill="#60a5fa">Filteet | 合議タイムアウト動的判定 ＆ 自動パブリッシュ シーケンス図</text>
+
+  <!-- Lifeline Columns Header -->
+  <!-- Participant 1: User/Talent App -->
+  <rect x="40" y="70" width="130" height="36" rx="6" fill="#1e293b" stroke="#3b82f6" stroke-width="1" />
+  <text x="105" y="93" font-size="12" font-weight="700" fill="#93c5fd" text-anchor="middle">👤 投稿タレント</text>
+  <line x1="105" y1="106" x2="105" y2="520" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4" />
+
+  <!-- Participant 2: Axum API Server -->
+  <rect x="230" y="70" width="140" height="36" rx="6" fill="#1e1b4b" stroke="#6366f1" stroke-width="1" />
+  <text x="300" y="93" font-size="12" font-weight="700" fill="#a5b4fc" text-anchor="middle">☁️ Axum API</text>
+  <line x1="300" y1="106" x2="300" y2="520" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4" />
+
+  <!-- Participant 3: Reviewer A -->
+  <rect x="420" y="70" width="130" height="36" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="1" />
+  <text x="485" y="93" font-size="12" font-weight="700" fill="#a7f3d0" text-anchor="middle">👨‍💼 監督者 A</text>
+  <line x1="485" y1="106" x2="485" y2="520" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4" />
+
+  <!-- Participant 4: Consensus Engine & Apalis -->
+  <rect x="600" y="70" width="150" height="36" rx="6" fill="#451a03" stroke="#f59e0b" stroke-width="1" />
+  <text x="675" y="93" font-size="12" font-weight="700" fill="#fbbf24" text-anchor="middle">⚙️ Consensus &amp; Apalis</text>
+  <line x1="675" y1="106" x2="675" y2="520" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4" />
+
+  <!-- Participant 5: SNS Adapters -->
+  <rect x="800" y="70" width="140" height="36" rx="6" fill="#2e1065" stroke="#8b5cf6" stroke-width="1" />
+  <text x="870" y="93" font-size="12" font-weight="700" fill="#c084fc" text-anchor="middle">🌐 外部SNS Publisher</text>
+  <line x1="870" y1="106" x2="870" y2="520" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 4" />
+
+  <!-- Message 1: Talent submits post for review -->
+  <path d="M 105 130 L 300 130" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="202" y="123" font-size="11" font-weight="700" fill="#93c5fd" text-anchor="middle">1. POST /reviews/requests (申請手動/自動)</text>
+
+  <!-- Message 2: API registers queue & schedules timer -->
+  <path d="M 300 155 L 675 155" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrowAmber)" />
+  <text x="487" y="148" font-size="11" fill="#fde047" text-anchor="middle">2. タイマー登録 (5分/30分タイマー Worker)</text>
+
+  <!-- Message 3: WS push to Reviewers -->
+  <path d="M 300 180 L 485 180" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="392" y="173" font-size="11" fill="#93c5fd" text-anchor="middle">3. WSS Push (新規審査リクエスト)</text>
+
+  <!-- Message 4: Reviewer A votes Approve -->
+  <path d="M 485 220 L 300 220" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+  <text x="392" y="213" font-size="11" font-weight="700" fill="#34d399" text-anchor="middle">4. POST /decisions (監督者A: 承認投票)</text>
+
+  <!-- Self Note: Timeout Event Triggered -->
+  <rect x="610" y="250" width="130" height="34" rx="4" fill="#7f1d1d" stroke="#ef4444" stroke-width="1" />
+  <text x="675" y="271" font-size="10" font-weight="800" fill="#fca5a5" text-anchor="middle">⏱️ 制限時間満了 (Timeout)</text>
+
+  <!-- Message 5: Apalis triggers timeout handler -->
+  <path d="M 675 300 L 300 300" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrowAmber)" />
+  <text x="487" y="293" font-size="11" font-weight="700" fill="#fbbf24" text-anchor="middle">5. execute_timeout_resolution()</text>
+
+  <!-- Box: Dynamic Quorum Calculation -->
+  <rect x="250" y="320" width="460" height="75" rx="6" fill="#0f172a" stroke="#2563eb" stroke-width="1" filter="url(#shadow)" />
+  <text x="480" y="340" font-size="11" font-weight="800" fill="#60a5fa" text-anchor="middle">⚙️ 未対応監督者の除外 ＆ 母数再計算 (Dynamic Quorum)</text>
+  <text x="480" y="360" font-size="10" fill="#cbd5e1" text-anchor="middle">・監督者B (未回答) -&gt; is_active = FALSE (母数から除外: 2名 -&gt; 1名)</text>
+  <text x="480" y="376" font-size="10" fill="#34d399" text-anchor="middle">・有効回答者 (監督者A) 1/1名 全員一致 -&gt; 【合議可決 (Approved)】</text>
+
+  <!-- Message 6: Trigger Parallel Publisher -->
+  <path d="M 300 415 L 870 415" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+  <text x="585" y="408" font-size="11" font-weight="700" fill="#34d399" text-anchor="middle">6. publish_parallel() (𝕏 / Bluesky / Threads 並行送信)</text>
+
+  <!-- Message 7: SNS Response -->
+  <path d="M 870 445 L 300 445" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)" />
+  <text x="585" y="438" font-size="11" fill="#93c5fd" text-anchor="middle">7. Publish Success Result (送信完了)</text>
+
+  <!-- Message 8: WSS Notification to User -->
+  <path d="M 300 475 L 105 475" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrowGreen)" />
+  <text x="202" y="468" font-size="11" font-weight="700" fill="#34d399" text-anchor="middle">8. WSS: TIMEOUT_DYNAMIC_RESOLVED</text>
+
+  <!-- Purge Note -->
+  <rect x="230" y="500" width="550" height="24" rx="4" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="505" y="516" font-size="10" font-weight="700" fill="#a7f3d0" text-anchor="middle">🔒 Zero-Knowledge: 判定確定後 5分以内にクラウド上の本文データおよびR2一時メディアを完全自動削除</text>
+</svg>
